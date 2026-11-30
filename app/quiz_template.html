@@ -1105,6 +1105,7 @@ function check() {
   });
   st.done++; if (good) st.ok++; solved++;
   goalJust = false; countToday();
+  if (st.pick === "today") goalJust = false;   // 今日の問題の途中では「終了しますか」と聞かない（全部解いたときに知らせる）
   const ms = st.modeStats[st.exam + "|" + st.mode] = st.modeStats[st.exam + "|" + st.mode] || {done: 0, ok: 0};
   ms.done++; if (good) ms.ok++;
   if (st.weakOn) {
@@ -1115,7 +1116,8 @@ function check() {
   const k = keyOf(cur); st.mastery[k] = good ? (st.mastery[k] || 0) + 1 : 0;
   srsRecord(k, good);
   addHist(k, good);
-  if (st.pick === "today") { const t = todayPlan(); if (!t.done.includes(k)) t.done.push(k); }
+  // 今日の問題に入っている問題は、どのモードで解いても「解いた」に数える（先にふつうの演習で解いた分も減る）
+  { const t = todayPlan(); if (t.keys.includes(k) && !t.done.includes(k)) t.done.push(k); }
   // まちがえた問題は、少しあとにもう一度出す。ただし「今日の復習」では、登録されている問題を1回ずつ出すだけにする
   // （まちがえた問題は明日の復習に回るので、今日のうちに数が増えたように見えないように）
   if (!good && st.pick !== "due" && st.pick !== "today") queue.splice(Math.min(3, queue.length), 0, cur);

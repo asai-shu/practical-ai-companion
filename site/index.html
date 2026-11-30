@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="大学入試に実際に出た英単語を、9つの選択肢から意味をすべて選ぶ演習で覚える単語アプリ。共通テスト版は無料。">
 <meta name="theme-color" content="#d2554a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/a/ehM6TIbrlhgub5DrFtMjeWKcZvm5HEui/6ZPF0qQ=' 'sha256-J3oLKBPanKe3I81eOkOFkjdu7Vp/xW7gTgL7+eyrfQg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://ullpwyqbabphwkcpqash.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-EpFLnT3fWSdQA+fyJ539/T20bmhycXuxqsRJqrkW7Tc=' 'sha256-J3oLKBPanKe3I81eOkOFkjdu7Vp/xW7gTgL7+eyrfQg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://ullpwyqbabphwkcpqash.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -1121,6 +1121,7 @@ function check() {
   });
   st.done++; if (good) st.ok++; solved++;
   goalJust = false; countToday();
+  if (st.pick === "today") goalJust = false;   // 今日の問題の途中では「終了しますか」と聞かない（全部解いたときに知らせる）
   const ms = st.modeStats[st.exam + "|" + st.mode] = st.modeStats[st.exam + "|" + st.mode] || {done: 0, ok: 0};
   ms.done++; if (good) ms.ok++;
   if (st.weakOn) {
@@ -1131,7 +1132,8 @@ function check() {
   const k = keyOf(cur); st.mastery[k] = good ? (st.mastery[k] || 0) + 1 : 0;
   srsRecord(k, good);
   addHist(k, good);
-  if (st.pick === "today") { const t = todayPlan(); if (!t.done.includes(k)) t.done.push(k); }
+  // 今日の問題に入っている問題は、どのモードで解いても「解いた」に数える（先にふつうの演習で解いた分も減る）
+  { const t = todayPlan(); if (t.keys.includes(k) && !t.done.includes(k)) t.done.push(k); }
   // まちがえた問題は、少しあとにもう一度出す。ただし「今日の復習」では、登録されている問題を1回ずつ出すだけにする
   // （まちがえた問題は明日の復習に回るので、今日のうちに数が増えたように見えないように）
   if (!good && st.pick !== "due" && st.pick !== "today") queue.splice(Math.min(3, queue.length), 0, cur);

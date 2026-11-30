@@ -24,6 +24,7 @@
   --cB:#0072B2; --cV:#B34D00; --cG:#007A5A; --cP:#A8507F; --cO:#8F5F00; --cS:#1A6C9A;
   --lv1:var(--cG); --lv2:var(--cB); --lv3:var(--cO); --lv4:var(--cP);
   --drop:#d2554a;   /* マークシートの印刷色 */
+  --hl:#005A8E; --hl-soft:#e3eff8;   /* 語源・接辞の部品などを目立たせる色。正解（緑）・不正解（赤）とまぎれないよう青にする */
   --drop-soft:#fbe9e6; --mark:#2b2f38; --ok:#1f7a4d; --ok-soft:#e3f3ea; --ng:#b3261e; --ng-soft:#fbe4e2;
   --f-word:"Newsreader", "Times New Roman", serif;
   --f-ja:"Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
@@ -31,10 +32,10 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#16181d; --sheet:#1e2128; --ink:#eceef2; --muted:#9aa0ad; --line:#3a2f31;
-  --cB:#56B4E9; --cV:#F08A4B; --cG:#2FC497; --cP:#E39BC4; --cO:#E6A817; --cS:#7FC8F0; --drop:#ef7d71; --drop-soft:#3a2524; --mark:#eceef2; --ok:#5cc792; --ok-soft:#173226; --ng:#ff8a80; --ng-soft:#3b1d1b; color-scheme:dark}}
+  --cB:#56B4E9; --cV:#F08A4B; --cG:#2FC497; --cP:#E39BC4; --cO:#E6A817; --cS:#7FC8F0; --drop:#ef7d71; --drop-soft:#3a2524; --hl:#56B4E9; --hl-soft:#17293a; --mark:#eceef2; --ok:#5cc792; --ok-soft:#173226; --ng:#ff8a80; --ng-soft:#3b1d1b; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#16181d; --sheet:#1e2128; --ink:#eceef2; --muted:#9aa0ad; --line:#3a2f31;
-  --cB:#56B4E9; --cV:#F08A4B; --cG:#2FC497; --cP:#E39BC4; --cO:#E6A817; --cS:#7FC8F0; --drop:#ef7d71; --drop-soft:#3a2524; --mark:#eceef2; --ok:#5cc792; --ok-soft:#173226; --ng:#ff8a80; --ng-soft:#3b1d1b; color-scheme:dark}
+  --cB:#56B4E9; --cV:#F08A4B; --cG:#2FC497; --cP:#E39BC4; --cO:#E6A817; --cS:#7FC8F0; --drop:#ef7d71; --drop-soft:#3a2524; --hl:#56B4E9; --hl-soft:#17293a; --mark:#eceef2; --ok:#5cc792; --ok-soft:#173226; --ng:#ff8a80; --ng-soft:#3b1d1b; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-ja);font-size:15px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
@@ -116,8 +117,8 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-
 .exam:focus-visible{outline:2px solid var(--drop);outline-offset:2px}
 .mode{font:inherit;font-weight:700;padding:10px 8px;border:0;background:var(--sheet);color:var(--ink);cursor:pointer}
 .tip .ex{font-family:var(--f-word);font-size:18px;color:var(--ink);white-space:nowrap}
-.tip mark,.answer mark{background:var(--drop-soft);color:var(--drop);padding:0 1px}
-.word mark{background:var(--drop-soft);color:var(--drop);border-bottom:3px solid var(--drop);padding:0 2px}
+.tip mark,.answer mark{background:var(--hl-soft);color:var(--hl);padding:0 1px}
+.word mark{background:var(--hl-soft);color:var(--hl);border-bottom:3px solid var(--hl);padding:0 2px}
 .mode[aria-pressed="true"]{background:var(--c,var(--ink));color:var(--sheet)}
 .mode[data-c]{color:var(--c)}
 .mode[data-c]:not([aria-pressed="true"]) small{color:var(--muted);opacity:1}
@@ -252,7 +253,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-
 .answer h2{font-size:13px;margin:0;color:var(--muted);letter-spacing:.08em}
 .answer ul{margin:0;padding-left:0;list-style:none;display:grid;gap:4px}
 .answer li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.star{color:var(--drop);width:1em;flex:none}
+.star{color:var(--hl);width:1em;flex:none}
 .cnt{font-family:var(--f-num);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .en{font-family:var(--f-word);font-size:17px;font-weight:700}
 .hint{border:1px dashed var(--drop);border-radius:6px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}

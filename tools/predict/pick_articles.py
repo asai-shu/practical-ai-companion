@@ -100,6 +100,7 @@ def main(out_dir):
         for src, title, link, summ in read_feed(name, url):
             if link in seen or "/video" in link or "/podcast" in link:
                 continue
+            seen.add(link)   # 同じ記事が複数の配信元に載っていても、1回だけ数える
             s, hits = score(title + " " + summ, profile)
             if s:
                 cands.append((s, src, title, link, hits))

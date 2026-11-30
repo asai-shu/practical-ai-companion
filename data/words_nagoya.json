@@ -23938,5 +23938,663 @@
   ],
   "idioms": [],
   "confusables": []
+ },
+ {
+  "word": "clinical",
+  "pos": "形容詞",
+  "level": 2,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 6,
+  "article_num": 3,
+  "meanings": [
+   {
+    "ja": "臨床の・診察や治療の",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   },
+   {
+    "ja": "（態度が）冷静で事務的な",
+    "in_exam": false,
+    "in_article": false,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "paradox",
+  "pos": "名詞",
+  "level": 2,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 7,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "逆説・一見矛盾していること",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "biological",
+  "pos": "形容詞",
+  "level": 2,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 4,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "生物学の・生物の",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   },
+   {
+    "ja": "血のつながった・実の",
+    "in_exam": false,
+    "in_article": false,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "hormone",
+  "pos": "名詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 4,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "ホルモン",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "assessment",
+  "pos": "名詞",
+  "level": 2,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 3,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "評価・査定",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "chronic",
+  "pos": "形容詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 3,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "（病気などが）慢性の・長く続く",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "classify",
+  "pos": "動詞",
+  "level": 2,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 3,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "分類する・区分する",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "implication",
+  "pos": "名詞",
+  "level": 2,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 3,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "（予想される）影響・結果",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   },
+   {
+    "ja": "言外の意味・含み",
+    "in_exam": false,
+    "in_article": false,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "alleviate",
+  "pos": "動詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 2,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "（苦痛や負担を）和らげる・軽くする",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "exploit",
+  "pos": "動詞",
+  "level": 2,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 2,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "（資源などを）利用する・開発する",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   },
+   {
+    "ja": "（弱みに）つけこむ・搾取する",
+    "in_exam": false,
+    "in_article": false,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": [
+   {
+    "en": "explore",
+    "ja": "探検する・調べる"
+   }
+  ]
+ },
+ {
+  "word": "pinpoint",
+  "pos": "動詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 2,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "正確に突き止める・特定する",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "tolerance",
+  "pos": "名詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 2,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "耐える力・許容できる範囲",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   },
+   {
+    "ja": "寛容・寛大さ",
+    "in_exam": false,
+    "in_article": false,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "screening",
+  "pos": "名詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 16,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "（病気の）検診・ふるい分け",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   },
+   {
+    "ja": "（映画の）上映",
+    "in_exam": false,
+    "in_article": false,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "ownership",
+  "pos": "名詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 11,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "所有・持っていること",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "detection",
+  "pos": "名詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 6,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "発見・検出",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "diagnose",
+  "pos": "動詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 6,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "（病気を）診断する",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "loneliness",
+  "pos": "名詞",
+  "level": 2,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 5,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "孤独・寂しさ",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "algorithm",
+  "pos": "名詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 4,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "アルゴリズム・計算や処理の手順",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "optimal",
+  "pos": "形容詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 4,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "最適な・いちばん良い",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "exceed",
+  "pos": "動詞",
+  "level": 2,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 3,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "（限度や数量を）超える・上回る",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": [
+   {
+    "en": "excess",
+    "ja": "超過・過剰"
+   }
+  ]
+ },
+ {
+  "word": "theoretical",
+  "pos": "形容詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 3,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "理論の・理論上の",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "empirical",
+  "pos": "形容詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 2,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "実証的な・経験や観察にもとづく",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "immune",
+  "pos": "形容詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 2,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "免疫の",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   },
+   {
+    "ja": "（影響などを）受けない・免れている",
+    "in_exam": false,
+    "in_article": false,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "inflammation",
+  "pos": "名詞",
+  "level": 2,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 2,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "炎症",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "prevalent",
+  "pos": "形容詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 2,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "広く見られる・よくある",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "subtle",
+  "pos": "形容詞",
+  "level": 2,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 2,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "かすかな・微妙な",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "sensitivity",
+  "pos": "名詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 2,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "感じやすさ・反応する度合い",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   },
+   {
+    "ja": "（人への）細やかな気配り",
+    "in_exam": false,
+    "in_article": false,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "unsolved",
+  "pos": "形容詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 3,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "未解決の・解かれていない",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "mathematician",
+  "pos": "名詞",
+  "level": 2,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 5,
+  "article_num": 2,
+  "meanings": [
+   {
+    "ja": "数学者",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
+ },
+ {
+  "word": "respondent",
+  "pos": "名詞",
+  "level": 3,
+  "exam_count": 0,
+  "exam_years": 0,
+  "source": "predicted",
+  "article_count": 2,
+  "article_num": 1,
+  "meanings": [
+   {
+    "ja": "（調査の）回答者",
+    "in_exam": false,
+    "in_article": true,
+    "exam_count": null
+   }
+  ],
+  "idioms": [],
+  "confusables": []
  }
 ]

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="大学入試に実際に出た英単語を、9つの選択肢から意味をすべて選ぶ演習で覚える単語アプリ。共通テスト版は無料。">
 <meta name="theme-color" content="#d2554a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1mVf3x5Aqhi/v9NPvaC3T+jYXyFTw5SpEOMBNO0X8us=' 'sha256-J3oLKBPanKe3I81eOkOFkjdu7Vp/xW7gTgL7+eyrfQg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://ullpwyqbabphwkcpqash.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-LYQjx+qNU0ldf3nTwUAF5zQEe0Igd2l14rq3lTDsLkg=' 'sha256-J3oLKBPanKe3I81eOkOFkjdu7Vp/xW7gTgL7+eyrfQg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://ullpwyqbabphwkcpqash.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
+[hidden]{display:none!important}   /* hidden を付けた欄は、どの表示の指定よりも優先して隠す */
 /* Layout: one answer sheet in the middle; word on top, 9 mark-sheet bubbles below, feedback slides under it */
 :root{
   --paper:#fbf9f8; --sheet:#ffffff; --ink:#1d2330; --muted:#6b6f7b; --line:#ecd9d6;
@@ -206,6 +207,10 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-
 .wlist li.tap{cursor:pointer}
 .wlist li.tap:hover{background:var(--drop-soft)}
 .wlist li .go{color:var(--muted);font-size:14px}
+.hist li.day{display:block;padding:8px 4px 4px;font-size:12px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line)}
+.hist .res{font-size:18px;font-weight:900;width:1.4em;text-align:center}
+.hist .res.ok{color:var(--ok)} .hist .res.ng{color:var(--ng)}
+.hist .w{font-size:17px}
 .wdetail h2{margin:0;font-family:var(--f-word);font-size:clamp(36px,9vw,52px);line-height:1.1;overflow-wrap:anywhere}
 .wdetail h3{margin:0;font-size:13px;color:var(--muted);letter-spacing:.06em}
 .wdetail section{display:grid;gap:6px}
@@ -332,6 +337,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-
       <dt>連続</dt><dd>1日の目標を達成した日が、何日続いているかです。</dd>
       <dt>復習の予定</dt><dd>解いた問題は、1・3・7・14・30・60日後にもう一度出ます。今日解いた問題は、明日から復習に出ます。</dd>
       <dt>⚠ 遅れ</dt><dd>復習の日を過ぎてしまった問題です。忘れかけているので、早めに解いてください。</dd>
+      <dt>問題の履歴</dt><dd>これまでに解いた問題が、新しい順に並びます。○が正解、×が不正解です。「まちがえた問題だけ」に切り替えると、見直しに使えます。</dd>
     </dl>
   </section>
 
@@ -548,6 +554,17 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-
       <h2>モード別の記録</h2>
       <div id="r-modes"></div>
     </div>
+    <div class="recbox">
+      <h2>問題の履歴</h2>
+      <div class="listbar">
+        <label for="r-hf">表示</label>
+        <select id="r-hf"><option value="all">すべて</option><option value="ng">まちがえた問題だけ</option></select>
+        <span class="tip" id="r-hcount"></span>
+      </div>
+      <ul class="wlist hist" id="r-hist"></ul>
+      <button class="btn ghost small" id="r-hmore" hidden>もっと見る</button>
+      <p class="tip">解いた問題を、新しい順に最近の1,000問まで残します。単語を押すと、その単語の詳しいページが開きます。</p>
+    </div>
   </section>
   <section id="v-account" class="view" hidden>
     <p class="msg" id="ac-msg" role="status" hidden></p>
@@ -704,7 +721,7 @@ const NOTE_HEAD = "意味は辞書・単語帳を写さずに作成していま�
 const exInfo = () => UNIVS[st.exam] || KYOTSU;                 // いま選んでいる試験の情報
 const uShort = () => (UNIVS[st.exam] || {}).short || "";       // 「名大」など
 const srcName = k => k === "exam" ? uShort() + "の入試" : ({source_article: "入試の出典記事", predicted: "予想", kyotsu: "共通テスト"})[k];
-let st = {v:0, savedAt:0, goalAuto:true, goalAsk:true, univ:"", srcs:["exam"], multiSrc:false, multiLv:false, pick:"word", books:{}, curBook:{}, done:0, ok:0, mastery:{}, levels:[2], sources:["exam","source_article","predicted"], mode:"word", exam:"kyotsu", levelsByExam:{}, book:{}, range:"all", view:"quiz", weak:{}, goal:20, day:"", today:0, streak:0, lastGoalDay:"", examDate:{}, modeStats:{}, seen:false, weakOn:true, marks:{}, srs:{}};
+let st = {v:0, savedAt:0, goalAuto:true, goalAsk:true, univ:"", srcs:["exam"], multiSrc:false, multiLv:false, pick:"word", books:{}, curBook:{}, done:0, ok:0, mastery:{}, levels:[2], sources:["exam","source_article","predicted"], mode:"word", exam:"kyotsu", levelsByExam:{}, book:{}, range:"all", view:"quiz", weak:{}, goal:20, day:"", today:0, streak:0, lastGoalDay:"", examDate:{}, modeStats:{}, seen:false, weakOn:true, marks:{}, srs:{}, hist:[]};
 let studying = false;
 // 保存内容を読む。壊れていたり、形が違っていたりする項目は使わない（最初の値のまま）
 try {
@@ -1089,6 +1106,7 @@ function check() {
   }
   const k = keyOf(cur); st.mastery[k] = good ? (st.mastery[k] || 0) + 1 : 0;
   srsRecord(k, good);
+  addHist(k, good);
   // まちがえた問題は、少しあとにもう一度出す。ただし「今日の復習」では、登録されている問題を1回ずつ出すだけにする
   // （まちがえた問題は明日の復習に回るので、今日のうちに数が増えたように見えないように）
   if (!good && st.pick !== "due") queue.splice(Math.min(3, queue.length), 0, cur);
@@ -1450,7 +1468,7 @@ function renderWord(w) {
 }
 $("wd-back").onclick = () => {
   st.view = wdBack; syncControls();
-  if (st.view === "list") renderList(); else if (st.view === "books") renderBooks();
+  if (st.view === "list") renderList(); else if (st.view === "books") renderBooks(); else if (st.view === "rec") renderRec();
   window.scrollTo(0, wdScroll);
 };
 // ---- 単語帳の編集（専用のページ） ----
@@ -1535,6 +1553,49 @@ function countToday() {
 // 試験日は自動で入れる（記録の画面で、自分で変えることもできる）
 // （日付は大学の一覧 UNIVS と KYOTSU に書いてある。毎年、次の年度の日付を足すこと）
 function autoDate() { const t = ymd(new Date()); return (exInfo().date.dates.find(d => d >= t)) || ""; }
+// ---- 問題の履歴：解いた問題を [時刻, キー, 正解なら1] の形で、新しいものを後ろに足していく ----
+const HIST_MAX = 1000;
+function addHist(k, good) {
+  st.hist.push([Date.now(), k, good ? 1 : 0]);
+  if (st.hist.length > HIST_MAX) st.hist.splice(0, st.hist.length - HIST_MAX);
+}
+let histShown = 50;
+function histLabel(k, q) {   // 履歴の1行に出す、問題の名前と意味
+  const [, mode, id, pos] = k.split("|");
+  if (!q) return {name: id.replace(/^(role|pos):/, ""), mean: "", mode};
+  if (mode === "word") return {name: q.word, mean: q.pos + "　" + q.meanings.map(m => m.ja).join(" / "), mode};
+  if (mode === "idiom") return {name: q.en, mean: q.ja, mode};
+  return {name: q.w, mean: (q.kind === "pos" ? "つくる品詞：" + affixPos(q.affix).join("・") : affixRoles(q.affix).join(" / ")), mode};
+}
+function renderHist() {
+  const ng = $("r-hf").value === "ng", pre = st.exam + "|";
+  const all = st.hist.filter(h => h[1].startsWith(pre) && (!ng || !h[2])).reverse();
+  $("r-hcount").textContent = all.length ? all.length + "問" : "";
+  const ul = $("r-hist"); ul.innerHTML = "";
+  if (!all.length) { ul.appendChild(el("li", "day", ng ? "まちがえた問題はありません。" : "まだ解いた問題がありません。")); $("r-hmore").hidden = true; return; }
+  const byKey = new Map(allItems().map(q => [keyOf(q), q]));
+  const wd = ["日", "月", "火", "水", "木", "金", "土"];
+  let day = "";
+  all.slice(0, histShown).forEach(([t, k, g]) => {
+    const d = new Date(t), dk = ymd(d);
+    if (dk !== day) { day = dk; ul.appendChild(el("li", "day", (d.getMonth() + 1) + "月" + d.getDate() + "日（" + wd[d.getDay()] + "）")); }
+    const q = byKey.get(k), lb = histLabel(k, q), li = el("li");
+    const r = el("span", "res " + (g ? "ok" : "ng"), g ? "○" : "×"); r.setAttribute("aria-label", g ? "正解" : "不正解"); li.appendChild(r);
+    li.appendChild(el("span", "w", lb.name));
+    li.appendChild(el("span", "cnt", MODE_SHORT[lb.mode] + "　" + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + (q && lb.mode === "word" ? " ›" : "")));
+    const m = el("span", "sub", lb.mean); li.appendChild(m);
+    if (q && lb.mode === "word") {
+      li.classList.add("tap"); li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-label", q.word + "の詳しい情報を見る");
+      li.addEventListener("click", () => openWord(q, "rec"));
+      li.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === li) { e.preventDefault(); openWord(q, "rec"); } });
+    }
+    ul.appendChild(li);
+  });
+  $("r-hmore").hidden = all.length <= histShown;
+  $("r-hmore").textContent = "もっと見る（あと" + (all.length - histShown) + "問）";
+}
+$("r-hf").addEventListener("change", () => { histShown = 50; renderHist(); });
+$("r-hmore").onclick = () => { histShown += 100; renderHist(); };
 function renderRec() {
   const auto = autoDate();
   const date = st.examDate[st.exam] || auto;
@@ -1608,6 +1669,7 @@ function renderRec() {
     const tr = el("div", "track"); const f = el("div", "fill"); f.style.width = (s.done ? 100 * s.ok / s.done : 0) + "%"; tr.appendChild(f); row.appendChild(tr);
     row.appendChild(el("span", "num", s.done ? s.ok + " / " + s.done + "問" : "－")); mb.appendChild(row);
   });
+  renderHist();
 }
 $("r-date").addEventListener("change", e => { st.examDate[st.exam] = e.target.value === autoDate() ? "" : e.target.value; save(); renderRec(); });
 $("r-goal").addEventListener("change", e => { st.goalAuto = e.target.value === "auto"; if (!st.goalAuto) st.goal = +e.target.value; save(); stats(); });
@@ -1764,6 +1826,11 @@ function mergeStates(a, b) {
   const more = (a.done || 0) >= (b.done || 0) ? a : b; out.done = more.done || 0; out.ok = more.ok || 0;
   if (a.day && a.day === b.day) out.today = Math.max(a.today || 0, b.today || 0);
   const g = (a.lastGoalDay || "") >= (b.lastGoalDay || "") ? a : b; out.lastGoalDay = g.lastGoalDay; out.streak = g.streak || 0;
+  // 問題の履歴：両方を合わせて時刻の順に並べ、同じもの（同じ時刻・同じ問題）は1つにする
+  const hs = new Map();
+  for (const h of [...(Array.isArray(a.hist) ? a.hist : []), ...(Array.isArray(b.hist) ? b.hist : [])])
+    if (Array.isArray(h) && typeof h[0] === "number" && typeof h[1] === "string") hs.set(h[0] + "|" + h[1], h);
+  out.hist = [...hs.values()].sort((x, y) => x[0] - y[0]).slice(-HIST_MAX);
   out.savedAt = Math.max(a.savedAt || 0, b.savedAt || 0);
   return out;
 }

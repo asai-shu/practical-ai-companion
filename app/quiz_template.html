@@ -319,7 +319,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-
     <h2>記録</h2>
     <dl>
       <dt>習得</dt><dd>2回続けて正解した問題の数です。</dd>
-      <dt>今日</dt><dd>今日解いた問題の数と、1日の目標です。目標は、最初は試験日までに覚えきれる「おすすめ」の数です。</dd>
+      <dt>今日</dt><dd>今日解いた問題の数と、1日の目標です（「今日の復習」で解いた問題は数えません）。目標は、最初は試験日までに覚えきれる「おすすめ」の数です。</dd>
       <dt>連続</dt><dd>1日の目標を達成した日が、何日続いているかです。</dd>
       <dt>復習の予定</dt><dd>解いた問題は、1・3・7・14・30・60日後にもう一度出ます。今日解いた問題は、明日から復習に出ます。</dd>
       <dt>⚠ 遅れ</dt><dd>復習の日を過ぎてしまった問題です。忘れかけているので、早めに解いてください。</dd>
@@ -1105,7 +1105,8 @@ function check() {
     if (f) b.querySelector(".txt").appendChild(el("span", "from", (correct.includes(t) ? "" : "← ") + f));
   });
   st.done++; if (good) st.ok++; solved++;
-  goalJust = false; countToday();
+  // 今日の復習で解いた問題は、1日の目標（新しく覚える問題の数）にも、今日の問題にも数えない
+  goalJust = false; if (st.pick !== "due") countToday();
   if (st.pick === "today") goalJust = false;   // 今日の問題の途中では「終了しますか」と聞かない（全部解いたときに知らせる）
   const ms = st.modeStats[st.exam + "|" + st.mode] = st.modeStats[st.exam + "|" + st.mode] || {done: 0, ok: 0};
   ms.done++; if (good) ms.ok++;
@@ -1118,7 +1119,7 @@ function check() {
   srsRecord(k, good);
   addHist(k, good);
   // 今日の問題に入っている問題は、どのモードで解いても「解いた」に数える（先にふつうの演習で解いた分も減る）
-  { const t = todayPlan(); if (t.keys.includes(k) && !t.done.includes(k)) t.done.push(k); }
+  if (st.pick !== "due") { const t = todayPlan(); if (t.keys.includes(k) && !t.done.includes(k)) t.done.push(k); }
   // まちがえた問題は、少しあとにもう一度出す。ただし「今日の復習」では、登録されている問題を1回ずつ出すだけにする
   // （まちがえた問題は明日の復習に回るので、今日のうちに数が増えたように見えないように）
   if (!good && st.pick !== "due" && st.pick !== "today") queue.splice(Math.min(3, queue.length), 0, cur);
@@ -1150,7 +1151,7 @@ function check() {
   cfs.forEach(x => $("a-cfs").appendChild(listItem("", "　" + x.ja, confShown.has(x.ja) ? "選択肢にあった意味" : "", x.en)));
   $("hintbtn").hidden = true;
   showBookBtn();
-  $("answer").hidden = false; $("check").hidden = true; $("next").hidden = false; $("next").focus();
+  $("answer").hidden = false; $("check").hidden = true; $("next").hidden = false; $("next").focus({preventScroll: true});
 }
 function showBookBtn() {
   const ok = st.mode === "word";
@@ -1169,7 +1170,7 @@ function answerAffix() {
   $("a-idh").hidden = true; $("a-ids").innerHTML = "";
   $("a-cfh").hidden = true; $("a-cfs").innerHTML = "";
   $("hintbtn").hidden = true;
-  $("answer").hidden = false; $("check").hidden = true; $("next").hidden = false; $("next").focus();
+  $("answer").hidden = false; $("check").hidden = true; $("next").hidden = false; $("next").focus({preventScroll: true});
 }
 function stats() {
   $("s-done").textContent = st.done;
@@ -1304,6 +1305,7 @@ document.querySelectorAll(".srcbtn").forEach(c => c.onclick = () => { st.srcs = 
 $("hintbtn").onclick = () => { showHint(cur.etymology); $("hintbtn").hidden = true; };
 $("check").onclick = () => {
   check();
+  window.scrollTo(0, 0);   // 答え合わせのあとは、ページのいちばん上（問題と、自分の選んだ答え）から見せる
   if (goalJust) {   // 目標に届いたら、次の問題へ進む前に、終了するか聞く
     $("goal-n").textContent = goalNow(); $("goalbox").hidden = false; $("mainactions").hidden = true;
     $("goalbox").scrollIntoView({block: "center"}); $("goal-end").focus();

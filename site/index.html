@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="大学入試に実際に出た英単語を、9つの選択肢から意味をすべて選ぶ演習で覚える単語アプリ。共通テスト版は無料。">
 <meta name="theme-color" content="#d2554a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HkCF1hFWG1usva+nkLDu1rcHJGHPP/ucD/D8qJPQAjY=' 'sha256-J3oLKBPanKe3I81eOkOFkjdu7Vp/xW7gTgL7+eyrfQg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://ullpwyqbabphwkcpqash.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-t8Yl+0l9Nr4UINR5vBznmfm4RU3r3e6wLoJNO6VPZ7o=' 'sha256-J3oLKBPanKe3I81eOkOFkjdu7Vp/xW7gTgL7+eyrfQg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://ullpwyqbabphwkcpqash.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -1013,6 +1013,8 @@ function showHint(et) {
 }
 // 終了ボタンの左に「今何問目か」を出す。今日の問題・今日の復習は「何問目／全部で何問」
 let dueTotal = 0;
+// 今日の問題・今日の復習の最後の問題では、「次の問題」ではなく「完了」と出す
+function nextLabel() { $("next").textContent = (st.pick === "today" || st.pick === "due") && !queue.length ? "完了" : "次の問題"; }
 function showCount() {
   let n = solved + 1, total = 0;
   if (st.pick === "today") { const t = todayPlan(); total = t.keys.length; n = Math.min(t.done.length + 1, total); }
@@ -1179,7 +1181,7 @@ function check() {
   cfs.forEach(x => $("a-cfs").appendChild(listItem("", "　" + x.ja, confShown.has(x.ja) ? "選択肢にあった意味" : "", x.en)));
   $("hintbtn").hidden = true;
   showBookBtn();
-  $("answer").hidden = false; $("check").hidden = true; $("next").hidden = false; $("next").focus({preventScroll: true});
+  $("answer").hidden = false; $("check").hidden = true; $("next").hidden = false; nextLabel(); $("next").focus({preventScroll: true});
 }
 function showBookBtn() {
   const ok = st.mode === "word";
@@ -1198,7 +1200,7 @@ function answerAffix() {
   $("a-idh").hidden = true; $("a-ids").innerHTML = "";
   $("a-cfh").hidden = true; $("a-cfs").innerHTML = "";
   $("hintbtn").hidden = true;
-  $("answer").hidden = false; $("check").hidden = true; $("next").hidden = false; $("next").focus({preventScroll: true});
+  $("answer").hidden = false; $("check").hidden = true; $("next").hidden = false; nextLabel(); $("next").focus({preventScroll: true});
 }
 function stats() {
   $("s-done").textContent = st.done;

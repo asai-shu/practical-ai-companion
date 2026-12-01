@@ -997,6 +997,8 @@ function showHint(et) {
 }
 // 終了ボタンの左に「今何問目か」を出す。今日の問題・今日の復習は「何問目／全部で何問」
 let dueTotal = 0;
+// 今日の問題・今日の復習の最後の問題では、「次の問題」ではなく「完了」と出す
+function nextLabel() { $("next").textContent = (st.pick === "today" || st.pick === "due") && !queue.length ? "完了" : "次の問題"; }
 function showCount() {
   let n = solved + 1, total = 0;
   if (st.pick === "today") { const t = todayPlan(); total = t.keys.length; n = Math.min(t.done.length + 1, total); }
@@ -1163,7 +1165,7 @@ function check() {
   cfs.forEach(x => $("a-cfs").appendChild(listItem("", "　" + x.ja, confShown.has(x.ja) ? "選択肢にあった意味" : "", x.en)));
   $("hintbtn").hidden = true;
   showBookBtn();
-  $("answer").hidden = false; $("check").hidden = true; $("next").hidden = false; $("next").focus({preventScroll: true});
+  $("answer").hidden = false; $("check").hidden = true; $("next").hidden = false; nextLabel(); $("next").focus({preventScroll: true});
 }
 function showBookBtn() {
   const ok = st.mode === "word";
@@ -1182,7 +1184,7 @@ function answerAffix() {
   $("a-idh").hidden = true; $("a-ids").innerHTML = "";
   $("a-cfh").hidden = true; $("a-cfs").innerHTML = "";
   $("hintbtn").hidden = true;
-  $("answer").hidden = false; $("check").hidden = true; $("next").hidden = false; $("next").focus({preventScroll: true});
+  $("answer").hidden = false; $("check").hidden = true; $("next").hidden = false; nextLabel(); $("next").focus({preventScroll: true});
 }
 function stats() {
   $("s-done").textContent = st.done;

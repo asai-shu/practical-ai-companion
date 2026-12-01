@@ -290,7 +290,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-
       <dt>イディオム</dt><dd>熟語（いくつかの単語で1つの意味になる表現）の意味を、1つ選びます。</dd>
       <dt>語源</dt><dd>単語の中心になる部品（spect＝見る など）の意味を選びます。知らない単語の意味を推測する力がつきます。</dd>
       <dt>接頭辞・接尾辞</dt><dd>単語の頭や語尾に付く部品（re-、-tion など）の働きを選びます。</dd>
-      <dt>今日の問題</dt><dd>記録の「試験までのカウントダウン」にある1日の目安の数だけ、まだ覚えていない問題を分野ごとに選んで出します。その日のうちは同じ問題で、解いた分だけ減っていきます。</dd>
+      <dt>今日の問題</dt><dd>記録の「試験までのカウントダウン」にある1日の目安の数だけ、まだ覚えていない問題を分野ごとに選んで出します。その日のうちは同じ問題で、解いた分だけ減っていきます。2次対策では、上で選んでいる単語の種類（過去問・出典記事・予想）から、残っている数の割合に合わせて選びます。</dd>
       <dt>単語帳</dt><dd>自分で作った単語帳の単語だけを出します。</dd>
       <dt>苦手</dt><dd>間違えた問題だけを出します。2回続けて正解すると、苦手から外れます。</dd>
       <dt>今日の復習</dt><dd>前に解いた問題のうち、忘れかけるころになったものを出します。</dd>
@@ -519,6 +519,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-
       <p class="tip" id="r-auto"></p>
       <p id="r-count" class="big"></p>
       <table class="duetable cdtable" id="r-left" hidden></table>
+      <p class="tip" id="r-scope" hidden></p>
       <p class="tip">この「1日の目安」の問題は、演習の「今日の問題」でまとめて解けます。</p>
     </div>
     <div class="recbox">
@@ -809,6 +810,9 @@ const modeOf = q => q.meanings ? "word" : q.affix ? (q.affix.type === "root" ? "
 const keyOf = q => st.exam + "|" + modeOf(q) + "|" + (q.meanings ? q.word : q.affix ? q.kind + ":" + q.w : q.en) + "|" + (q.pos || "");
 const itemsOf = mode => mode === "affix" ? AFFIX_ITEMS : mode === "ety" ? ROOT_ITEMS : mode === "idiom" ? IDIOM_ITEMS : WORDS;
 const allItems = () => ["word", "idiom", "ety", "affix"].flatMap(itemsOf);
+// 演習のページで選んでいる単語の種類（過去問／出典記事／予想）に入っているか。共通テストと、語源・接辞は、いつでも入る
+const srcOf = q => q.meanings ? (q.source || "exam") : q.affix ? "" : (q.src || "exam");
+const inSrcs = q => st.exam === "kyotsu" || !srcOf(q) || st.srcs.includes(srcOf(q));
 // 出題する問題の集まり。pick ＝ 設定画面で選んだボタン（word / idiom / ety / affix / book / weak / due）
 function pool(pick = st.pick) {
   const srcOk = x => st.exam === "kyotsu" || st.srcs.includes(x);
@@ -828,15 +832,27 @@ function pool(pick = st.pick) {
 // 今日の復習に出る問題は、そちらで解くので入れない。出やすい単語・易しいものから選ぶ
 function todayPlan() {
   const d = ymd(new Date()), t = st.todaySet[st.exam];
-  if (t && t.d === d && Array.isArray(t.keys) && Array.isArray(t.done)) return t;
+  const sig = st.exam === "kyotsu" ? "" : st.srcs.slice().sort().join(",");   // 選んでいる単語の種類
+  if (t && t.d === d && Array.isArray(t.keys) && Array.isArray(t.done) && (t.sig || "") === sig) return t;
+  // 同じ日に単語の種類を選び直したときは、もう解いた問題はそのまま残し、残りの分だけ選び直す
+  const done = t && t.d === d && Array.isArray(t.done) ? t.done : [], doneSet = new Set(done);
   const days = examDays(), keys = [];
   MODES.forEach(([k]) => {
     const per = days > 0 ? Math.ceil(leftOf(k) / days) : (k === "word" ? 20 : 0);   // 試験日を過ぎていたら、単語を20問
-    itemsOf(k).filter(q => (st.mastery[keyOf(q)] || 0) < 2 && !isDue(q))
-      .sort((a, b) => (st.mastery[keyOf(a)] || 0) - (st.mastery[keyOf(b)] || 0) || (b.likely || 0) - (a.likely || 0) || (a.level || 0) - (b.level || 0))
-      .slice(0, per).forEach(q => keys.push(keyOf(q)));
+    const doneHere = done.filter(x => x.split("|")[1] === k);
+    doneHere.forEach(x => keys.push(x));
+    const cand = itemsOf(k).filter(q => inSrcs(q) && !doneSet.has(keyOf(q)) && (st.mastery[keyOf(q)] || 0) < 2 && !isDue(q))
+      .sort((a, b) => (st.mastery[keyOf(a)] || 0) - (st.mastery[keyOf(b)] || 0) || (b.likely || 0) - (a.likely || 0) || (a.level || 0) - (b.level || 0));
+    // 単語の種類を2つ以上選んでいるときは、残っている数の割合に合わせて、それぞれから選ぶ（予想の単語なども必ず混ざるように）
+    const groups = new Map(); cand.forEach(q => { const g = srcOf(q); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(q); });
+    let need = Math.max(0, per - doneHere.length);
+    const gs = [...groups.values()], total = cand.length;
+    const share = gs.map(g => total ? need * g.length / total : 0), take = share.map(Math.floor);
+    let rest = Math.min(need, total) - take.reduce((a, b) => a + b, 0);
+    share.map((x, i) => [x - take[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rest > 0 && take[i] < gs[i].length) { take[i]++; rest--; } });
+    gs.forEach((g, i) => g.slice(0, take[i]).forEach(q => keys.push(keyOf(q))));
   });
-  return st.todaySet[st.exam] = {d, keys, done: []};
+  return st.todaySet[st.exam] = {d, sig, keys, done: done.filter(x => keys.includes(x))};
 }
 // ---- 忘却曲線に沿った復習（間隔をあけた復習）----
 // 正解するたびに、次に復習するまでの間隔を 1日 → 3日 → 7日 → 14日 → 30日 → 60日 と延ばす。
@@ -1225,7 +1241,7 @@ function syncControls() {
   document.querySelector(".wrap > .exams").hidden = starting;
   if (starting) { $("v-quiz").hidden = $("v-list").hidden = $("v-rec").hidden = $("v-books").hidden = $("v-word").hidden = $("v-account").hidden = true; $("u-row").hidden = $("src-row").hidden = $("src-multi-row").hidden = true; syncUniv(); return; }
   const lvs = st.levels.slice().sort().map(l => LVNAME[l]).join("・");
-  const srcLbl = UNIVS[st.exam] && (st.pick === "word" || st.pick === "idiom") ? ["exam", "source_article", "predicted"].filter(k => st.srcs.includes(k)).map(k => ({exam: "過去問", source_article: "出典記事", predicted: "予想"})[k]).join("・") + "／" : "";
+  const srcLbl = UNIVS[st.exam] && (st.pick === "word" || st.pick === "idiom" || st.pick === "today") ? ["exam", "source_article", "predicted"].filter(k => st.srcs.includes(k)).map(k => ({exam: "過去問", source_article: "出典記事", predicted: "予想"})[k]).join("・") + "／" : "";
   $("study-sum").textContent = srcLbl + PICK_NAME[st.pick] + (LV_PICKS.includes(st.pick) ? "／" + lvs : st.pick === "book" && cb ? "「" + cb.name + "」" : "");
   fillDueBox($("due-info"));
   $("setup").hidden = studying; $("study").hidden = !studying;
@@ -1274,6 +1290,7 @@ document.querySelectorAll(".mode").forEach(b => b.onclick = () => {
     if (!bookList().length) st.curBook[st.exam] = full.id;   // 選んでいる単語帳が空なら、中身のある単語帳に切り替える
   }
   if (want === "weak" && !pool("weak").length) { setupMsg("苦手な問題はまだありません。間違えた問題が、ここに自動で集まります。"); return; }
+  if (want === "today" && UNIVS[st.exam] && !st.srcs.length) { setupMsg("「過去問の単語」「出典記事の単語」「予想の単語」から、1つ以上選択してください。"); return; }
   if (want === "today" && !pool("today").length) { setupMsg(todayPlan().keys.length ? "今日の問題は、もう全部解きました。明日また新しい問題が出ます。" : "今日の新しい問題はありません。まだ覚えていない問題が残っていないか、試験日を過ぎています。"); return; }
   if (want === "due" && !pool("due").length) { setupMsg("今日復習する問題はありません。解いた問題は、1日後・3日後・7日後…と間隔をあけて、ここに出てきます。"); return; }
   st.pick = want; restart();
@@ -1289,7 +1306,7 @@ function pickExam(want) {
 }
 document.querySelectorAll(".exam:not(.start-exam)").forEach(b => b.onclick = () => { if (!pickExam(b.dataset.exam)) return; studying = false; setExam(); restart(); });
 $("startbtn").onclick = () => {
-  if (UNIVS[st.exam] && (st.pick === "word" || st.pick === "idiom") && !st.srcs.length) { setupMsg("「過去問の単語」「出典記事の単語」「予想の単語」から、1つ以上選択してください。"); return; }
+  if (UNIVS[st.exam] && (st.pick === "word" || st.pick === "idiom" || st.pick === "today") && !st.srcs.length) { setupMsg("「過去問の単語」「出典記事の単語」「予想の単語」から、1つ以上選択してください。"); return; }
   if (LV_PICKS.includes(st.pick) && !st.levels.length) { setupMsg("レベルを1つ以上選択してください。"); return; }
   if (!pool().length) { setupMsg("この設定では、出題できる問題がありません。レベルや単語の種類を変えてください。"); return; }
   studying = true; solved = 0; restart(); window.scrollTo(0, 0);
@@ -1315,7 +1332,7 @@ $("multi-src").onclick = () => {
   if (!st.multiSrc && st.srcs.length > 1) st.srcs = ["exam", "source_article", "predicted"].filter(k => st.srcs.includes(k)).slice(0, 1);
   restart();
 };
-document.querySelectorAll(".srcbtn").forEach(c => c.onclick = () => { st.srcs = pickOne(st.srcs, c.dataset.src, st.multiSrc); if (["book", "weak", "due", "today"].includes(st.pick)) st.pick = "word"; restart(); });
+document.querySelectorAll(".srcbtn").forEach(c => c.onclick = () => { st.srcs = pickOne(st.srcs, c.dataset.src, st.multiSrc); if (["book", "weak", "due"].includes(st.pick)) st.pick = "word"; restart(); });
 $("hintbtn").onclick = () => { showHint(cur.etymology); $("hintbtn").hidden = true; };
 $("check").onclick = () => {
   check();
@@ -1560,7 +1577,8 @@ const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0
 // 試験日までに、まだ覚えていない単語を覚えきるための1日の語数（試験日がなければ 20）
 function examDays() { const d = st.examDate[st.exam] || autoDate(); return d ? Math.ceil((new Date(d + "T00:00:00") - new Date(ymd(new Date()) + "T00:00:00")) / 86400000) : 0; }
 // まだ覚えていない（2回続けて正解していない）問題の数。モードごと
-const leftOf = mode => itemsOf(mode).filter(q => (st.mastery[keyOf(q)] || 0) < 2).length;
+// 2次対策では、演習のページで選んでいる単語の種類（過去問・出典記事・予想）の中で数える
+const leftOf = mode => itemsOf(mode).filter(q => inSrcs(q) && (st.mastery[keyOf(q)] || 0) < 2).length;
 // おすすめの1日の問題数＝試験日までに、全モードのまだ覚えていない問題を覚えきる数（モードごとに切り上げて合計）
 function recGoal() {
   const d = examDays(); if (d <= 0) return 20;
@@ -1644,7 +1662,7 @@ function renderRec() {
       const bd = el("tbody"); tb.appendChild(bd);
       let sum = 0;
       MODES.forEach(([k, name]) => {
-        const all = itemsOf(k).length, left = leftOf(k), per = Math.ceil(left / days); sum += per;
+        const all = itemsOf(k).filter(inSrcs).length, left = leftOf(k), per = Math.ceil(left / days); sum += per;
         const tr = el("tr"); tr.appendChild(el("th", null, name));
         const u = k === "word" ? "語" : "個";   // 単語は「語」、イディオム・部品は「個」
         tr.appendChild(el("td", left ? null : "zero", left + u)); tr.appendChild(el("td", null, all + u));
@@ -1654,6 +1672,9 @@ function renderRec() {
       tr.appendChild(el("td", null, sum + "問")); bd.appendChild(tr);
     }
   } else { $("r-count").textContent = "試験日を入れると、残りの日数と1日に解く問題数の目安が出ます。"; $("r-left").hidden = true; }
+  { const nm = {exam: "過去問の単語", source_article: "出典記事の単語", predicted: "予想の単語"};
+    $("r-scope").hidden = st.exam === "kyotsu";
+    $("r-scope").textContent = "単語・イディオムは、演習のページで選んでいる「" + (["exam", "source_article", "predicted"].filter(k => st.srcs.includes(k)).map(k => nm[k]).join("・") || "（なし）") + "」で数えています。"; }
   fillDueBox($("r-today"));
   // 今日から7日後までの復習の予定を、日ごと・モードごとに表にする
   const tb = $("r-due"); tb.innerHTML = "";

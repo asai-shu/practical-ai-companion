@@ -69,6 +69,8 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-
 .startbtn{justify-self:start}
 .btn.small{padding:6px 14px;font-size:13px;justify-self:start}
 .studybar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.studyend{display:flex;align-items:center;gap:10px;flex:none}
+#q-count{font-family:var(--f-num);font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
 .recbox{border:1px solid var(--line);border-radius:6px;background:var(--sheet);padding:14px 16px;display:grid;gap:10px}
 .recbox h2{font-size:14px;margin:0}
 .big{font-size:16px;font-weight:700;margin:0;line-height:1.8}
@@ -385,7 +387,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-
   </div>
 
   <div id="study" class="view" hidden>
-  <div class="studybar"><span id="study-sum"></span><button class="btn ghost small" id="pausebtn">終了する</button></div>
+  <div class="studybar"><span id="study-sum"></span><span class="studyend"><span id="q-count"></span><button class="btn ghost small" id="pausebtn">終了する</button></span></div>
   <section class="sheet" aria-live="polite">
     <div class="meta"><span class="tag" id="q-pos">名詞</span><span class="tag lv" id="q-lv">標準</span><span class="tag src" id="q-src"></span><span id="q-exam"></span></div>
     <p class="word" id="q-word">dolphin</p>
@@ -993,6 +995,15 @@ function showHint(et) {
   et.parts.forEach((p, i) => { const ja = partJa(et, i, cur); const e = el("span", "part"); e.appendChild(el("b", null, p.part)); e.appendChild(el("span", null, ja ? " ＝" + ja : "")); h.appendChild(e); });
   h.hidden = false;
 }
+// 終了ボタンの左に「今何問目か」を出す。今日の問題・今日の復習は「何問目／全部で何問」
+let dueTotal = 0;
+function showCount() {
+  let n = solved + 1, total = 0;
+  if (st.pick === "today") { const t = todayPlan(); total = t.keys.length; n = Math.min(t.done.length + 1, total); }
+  else if (st.pick === "due") { if (solved === 0) dueTotal = queue.length + 1; total = dueTotal; }
+  $("q-count").textContent = total ? n + " / " + total : n + "問目";
+  $("q-count").setAttribute("aria-label", total ? "全" + total + "問のうち" + n + "問目" : n + "問目");
+}
 function render() {
   $("goalbox").hidden = true; $("mainactions").hidden = false;
   if (!queue.length && st.pick === "due" && studying) buildQueue();
@@ -1013,6 +1024,7 @@ function render() {
   if (!queue.length) buildQueue();
   if (!queue.length) { $("q-word").textContent = "出題できる問題がありません"; $("opts").innerHTML = ""; return; }
   cur = queue.shift(); answered = false; picked.clear();
+  showCount();
   st.mode = modeOf(cur);   // いま出している問題のモード
   if (st.mode === "affix" || st.mode === "ety") { renderAffix(); return; }
   $("q-lv").parentElement.hidden = false; $("q-src").hidden = false;
